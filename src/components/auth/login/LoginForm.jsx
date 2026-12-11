@@ -107,11 +107,7 @@ const LoginForm = () => {
   return (
     <>
       <AuthLayout>
-        <div
-          className={styles.loginWrapper}
-          data-aos="fade-up"
-          data-aos-duration="900"
-        >
+        <div className={styles.loginWrapper}>
           <h2 className={styles.title}>Great to see you here 👋</h2>
 
           <p className={styles.subtitle}>Sign in to continue.</p>
