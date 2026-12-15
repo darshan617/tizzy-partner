@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import Head from "next/head";
 import Navbar from "./navbar/Navbar";
 import Footer from "./footer/Footer";
 import Sidebar from "./sidebar/Sidebar";
@@ -9,11 +10,13 @@ import { useRouter } from "next/router";
 import { ACCOUNT_PATHS } from "./sidebar/SidebarConstant";
 import { setBalanceAndCartData } from "@/redux/slices/balanceCartSlice";
 import { useDispatch } from "react-redux";
+import { getPageDocumentTitle } from "@/constants/pageTitles";
 
 const Layout = ({ children }) => {
   const router = useRouter();
   const dispatch = useDispatch();
   const isAccountPage = ACCOUNT_PATHS.includes(router.pathname);
+  const pageTitle = getPageDocumentTitle(router.pathname, router.query);
   const userData = Cookies?.get("userData")
     ? JSON.parse(decodeURIComponent(Cookies?.get("userData")))
     : {};
@@ -31,6 +34,9 @@ const Layout = ({ children }) => {
 
   return (
     <>
+      <Head>
+        <title>{pageTitle}</title>
+      </Head>
       <div style={{ position: "sticky", top: 0, zIndex: 100 }}>
         <Navbar
           isSidebarOpen={isSidebarOpen}
