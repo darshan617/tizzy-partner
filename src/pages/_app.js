@@ -8,7 +8,10 @@ import Aos from "aos";
 import "aos/dist/aos.css";
 import { ToastProvider } from "@/custom-hooks/toast/ToastProvider";
 import Script from "next/script";
+import Head from "next/head";
+import { useRouter } from "next/router";
 import PermissionRouteGuard from "@/components/permission-route-gaurd/PermissionRouteGuard";
+import { getPageDocumentTitle } from "@/constants/pageTitles";
 import {
   flushPendingLogout,
   handleBrowserCloseLogout,
@@ -22,6 +25,9 @@ import {
 }
 export default function App({ Component, pageProps, ...rest }) {
   const { store } = storeWrapper.useWrappedStore(rest);
+  const router = useRouter();
+  const pageTitle = getPageDocumentTitle(router.pathname, router.query);
+
   useEffect(() => {
     Aos.init({
       duration: 1000,
@@ -155,6 +161,9 @@ export default function App({ Component, pageProps, ...rest }) {
   // }, []);
   return (
     <Provider store={store}>
+      <Head>
+        <title>{pageTitle}</title>
+      </Head>
       <ToastProvider>
         <PermissionRouteGuard />
         <Component {...pageProps} />
