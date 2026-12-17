@@ -970,11 +970,13 @@ const RenewCart = ({
                           >
                             <button
                               disabled={
+                                router?.query?.licenses != null ||
                                 Number(lineLicenses || 1) <=
-                                Number(currentPlanDetails?.quantity || 1)
+                                  Number(currentPlanDetails?.quantity || 1)
                               }
                               // disabled={true}
                               onClick={() => {
+                                if (router?.query?.licenses != null) return;
                                 const next = lineLicenses - 1;
                                 onLineLicensesChange?.(lineKey, next);
                                 setLisceneCounter(next);
@@ -986,11 +988,19 @@ const RenewCart = ({
                             <input
                               type="text"
                               value={lineLicenses}
+                              disabled={router?.query?.licenses != null}
                               onChange={(e) => {
+                                if (router?.query?.licenses != null) return;
                                 const value = Number(e.target.value);
+                                const routerLicenses =
+                                  router?.query?.licenses != null
+                                    ? Number(router.query.licenses)
+                                    : null;
                                 if (
                                   (customerLimit == null ||
                                     value <= customerLimit) &&
+                                  (routerLicenses == null ||
+                                    value <= routerLicenses) &&
                                   router?.query?.type === "upgrade"
                                 ) {
                                   const next = Number.isFinite(value)
@@ -1002,7 +1012,11 @@ const RenewCart = ({
                               }}
                               className={styles.qtyInput}
                               min={1}
-                              max={customerLimit}
+                              max={
+                                router?.query?.licenses != null
+                                  ? Number(router.query.licenses)
+                                  : customerLimit
+                              }
                             />
                             {/* <input
                             type="text"
@@ -1018,6 +1032,16 @@ const RenewCart = ({
                           /> */}
                             <button
                               onClick={() => {
+                                const routerLicenses =
+                                  router?.query?.licenses != null
+                                    ? Number(router.query.licenses)
+                                    : null;
+                                if (
+                                  routerLicenses != null &&
+                                  lineLicenses >= routerLicenses
+                                ) {
+                                  return;
+                                }
                                 if (customerLimit != null) {
                                   if (lineLicenses < customerLimit) {
                                     const next = lineLicenses + 1;
@@ -1033,8 +1057,11 @@ const RenewCart = ({
                               className={styles.qtyBtn}
                               disabled={
                                 router?.query?.type === "upgrade"
-                                  ? customerLimit != null &&
-                                    lineLicenses === customerLimit
+                                  ? (customerLimit != null &&
+                                      lineLicenses === customerLimit) ||
+                                    (router?.query?.licenses != null &&
+                                      lineLicenses >=
+                                        Number(router.query.licenses))
                                   : true
                               }
                               // disabled={true}
