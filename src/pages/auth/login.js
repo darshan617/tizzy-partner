@@ -10,3 +10,9 @@ const login = () => {
 };
 
 export default login;
+
+// Serve the login document through Next's compute route so Amplify returns it
+// with an HTML content type instead of treating the static file as a download.
+export const getServerSideProps = () => ({
+  props: {},
+});
