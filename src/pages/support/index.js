@@ -115,3 +115,7 @@ const SupportPage = () => {
 };
 
 export default SupportPage;
+
+export const getServerSideProps = () => ({
+  props: {},
+});

@@ -11,3 +11,7 @@ const Transactions = () => {
 };
 
 export default Transactions;
+
+export const getServerSideProps = () => ({
+  props: {},
+});

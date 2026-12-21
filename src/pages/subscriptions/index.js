@@ -92,3 +92,7 @@ const Subscriptions = () => {
 };
 
 export default Subscriptions;
+
+export const getServerSideProps = () => ({
+  props: {},
+});
