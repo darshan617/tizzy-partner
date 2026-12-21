@@ -47,7 +47,9 @@ const readCookie = (request, name) => {
 export function proxy(request) {
   const token = request.cookies.get("userData")?.value;
   const partnerApprovalStatus = readCookie(request, "partnerApproval");
-  const { pathname } = request.nextUrl;
+  // Next.js appends a slash before Proxy when trailingSlash is enabled.
+  // Match routes in their canonical slashless form so public auth routes stay public.
+  const pathname = request.nextUrl.pathname.replace(/\/+$/, "") || "/";
 
   const authRoutes = ["/auth/login", "/auth/signup", "/auth/otp-verification"];
   const approvalRoute = "/partner-approval-request";
@@ -82,10 +84,6 @@ export function proxy(request) {
   if (partnerApprovalStatus === "rejected") {
     return NextResponse.redirect(new URL("/auth/login", request.url));
   }
-  if (authRoutes.includes(pathname)) {
-    return NextResponse.redirect(new URL("/dashboard", request.url));
-  }
-
   if (pathname === "/") {
     return NextResponse.redirect(new URL("/dashboard", request.url));
   }
