@@ -10,3 +10,6 @@ const PartnerApprovalRequest = () => {
 };
 
 export default PartnerApprovalRequest;
+export const getServerSideProps = () => ({
+  props: {},
+});

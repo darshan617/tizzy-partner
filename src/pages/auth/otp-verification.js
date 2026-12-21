@@ -10,3 +10,6 @@ const OTPVerification = () => {
 };
 
 export default OTPVerification;
+export const getServerSideProps = () => ({
+  props: {},
+});

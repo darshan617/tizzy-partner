@@ -11,3 +11,6 @@ const OrderCompletePage = () => {
 };
 
 export default OrderCompletePage;
+export const getServerSideProps = () => ({
+  props: {},
+});

@@ -10,3 +10,6 @@ const CustomerDetails = () => {
 }
 
 export default CustomerDetails
+export const getServerSideProps = () => ({
+  props: {},
+});

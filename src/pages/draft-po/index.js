@@ -11,3 +11,6 @@ const DraftPO = () => {
 };
 
 export default DraftPO;
+export const getServerSideProps = () => ({
+  props: {},
+});

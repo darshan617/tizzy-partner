@@ -12,3 +12,6 @@ const OrderSummary = () => {
 }
 
 export default OrderSummary
+export const getServerSideProps = () => ({
+  props: {},
+});

@@ -11,3 +11,6 @@ const MyAccount = () => {
 }
 
 export default MyAccount
+export const getServerSideProps = () => ({
+  props: {},
+});

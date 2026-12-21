@@ -11,3 +11,6 @@ const OrderDetails = () => {
 };
 
 export default OrderDetails;
+export const getServerSideProps = () => ({
+  props: {},
+});

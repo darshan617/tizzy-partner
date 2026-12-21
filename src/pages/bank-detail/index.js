@@ -10,3 +10,6 @@ const BankDetail = () => {
   )
 }
 export default BankDetail;
+export const getServerSideProps = () => ({
+  props: {},
+});

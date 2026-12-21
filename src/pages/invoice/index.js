@@ -106,3 +106,6 @@ const Invoice = () => {
 };
 
 export default Invoice;
+export const getServerSideProps = () => ({
+  props: {},
+});

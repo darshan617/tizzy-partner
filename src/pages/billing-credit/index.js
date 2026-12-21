@@ -11,3 +11,6 @@ const BillingCreditComponent = () => {
 }
 
 export default BillingCreditComponent
+export const getServerSideProps = () => ({
+  props: {},
+});

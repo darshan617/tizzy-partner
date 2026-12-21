@@ -11,3 +11,6 @@ const index = () => {
 }
 
 export default index
+export const getServerSideProps = () => ({
+  props: {},
+});

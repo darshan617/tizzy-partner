@@ -11,3 +11,6 @@ const AllSubscription = () => {
 }
 
 export default AllSubscription
+export const getServerSideProps = () => ({
+  props: {},
+});

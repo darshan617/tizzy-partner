@@ -11,3 +11,6 @@ const PlanDetailsPage = () => {
 };
 
 export default PlanDetailsPage;
+export const getServerSideProps = () => ({
+  props: {},
+});

@@ -10,3 +10,6 @@ const SubscriptionsDetails = () => {
 };
 
 export default SubscriptionsDetails;
+export const getServerSideProps = () => ({
+  props: {},
+});

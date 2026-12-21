@@ -15,3 +15,6 @@ const NotificationsSettings = () => {
 };
 
 export default NotificationsSettings;
+export const getServerSideProps = () => ({
+  props: {},
+});

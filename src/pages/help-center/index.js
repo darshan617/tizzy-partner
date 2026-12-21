@@ -11,3 +11,6 @@ const HelpCenterPage = () => {
 }
 
 export default HelpCenterPage
+export const getServerSideProps = () => ({
+  props: {},
+});

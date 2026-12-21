@@ -36,3 +36,6 @@ const CreateCustomer = () => {
 };
 
 export default CreateCustomer;
+export const getServerSideProps = () => ({
+  props: {},
+});

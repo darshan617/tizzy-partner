@@ -37,3 +37,6 @@ const CreateNewTicket = () => {
 };
 
 export default CreateNewTicket;
+export const getServerSideProps = () => ({
+  props: {},
+});
