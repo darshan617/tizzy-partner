@@ -73,3 +73,9 @@ const Customers = () => {
 };
 
 export default Customers;
+
+// Keep this parent route server-rendered so its static output does not collide
+// with the /customers/* pages when the Amplify adapter packages static assets.
+export const getServerSideProps = () => ({
+  props: {},
+});
