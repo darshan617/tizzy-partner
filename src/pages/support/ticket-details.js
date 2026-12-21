@@ -40,3 +40,6 @@ const TicketDetailsPage = () => {
 };
 
 export default TicketDetailsPage;
+export const getServerSideProps = () => ({
+  props: {},
+});

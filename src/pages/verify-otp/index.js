@@ -6,3 +6,6 @@ const VerifyOtpPage = () => {
 };
 
 export default VerifyOtpPage;
+export const getServerSideProps = () => ({
+  props: {},
+});

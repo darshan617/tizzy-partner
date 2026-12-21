@@ -11,3 +11,6 @@ const MyCart = () => {
 };
 
 export default MyCart;
+export const getServerSideProps = () => ({
+  props: {},
+});

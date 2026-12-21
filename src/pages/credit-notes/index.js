@@ -85,3 +85,6 @@ const CreditNotes = () => {
 };
 
 export default CreditNotes;
+export const getServerSideProps = () => ({
+  props: {},
+});

@@ -12,3 +12,6 @@ const UserDetailPage = () => {
 };
 
 export default UserDetailPage;
+export const getServerSideProps = () => ({
+  props: {},
+});

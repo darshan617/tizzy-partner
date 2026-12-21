@@ -77,3 +77,6 @@ const Renewals = () => {
 };
 
 export default Renewals;
+export const getServerSideProps = () => ({
+  props: {},
+});

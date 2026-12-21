@@ -53,3 +53,6 @@ const EditCustomer = () => {
 };
 
 export default EditCustomer;
+export const getServerSideProps = () => ({
+  props: {},
+});

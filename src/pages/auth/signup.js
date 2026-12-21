@@ -6,3 +6,6 @@ const signup = () => {
 };
 
 export default signup;
+export const getServerSideProps = () => ({
+  props: {},
+});

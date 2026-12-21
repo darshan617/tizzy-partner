@@ -11,3 +11,6 @@ const VerifyAadhar = () => {
 };
 
 export default VerifyAadhar;
+export const getServerSideProps = () => ({
+  props: {},
+});

@@ -11,3 +11,6 @@ const DomainHistory = () => {
 };
 
 export default DomainHistory;
+export const getServerSideProps = () => ({
+  props: {},
+});
