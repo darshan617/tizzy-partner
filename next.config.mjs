@@ -2,6 +2,10 @@
 const nextConfig = {
   /* config options here */
   reactStrictMode: true,
+  trailingSlash: true,
 };
 
 export default nextConfig;
+
+
+
