@@ -375,7 +375,7 @@ const Navbar = ({ isSidebarOpen, setIsSidebarOpen, balanceAndCartData }) => {
         <div className="row align-items-center">
           <div className="col-auto">
             <div className={styles.pageLogoBox}>
-              <Link href="/dashboard" className="d-inline-block">
+              <Link href="/dashboar" className="d-inline-block">
                 <Image
                   src={logo}
                   alt="logo"
